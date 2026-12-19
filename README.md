@@ -235,7 +235,7 @@ I used the **Code0 (CodeZero) VS Code extension** on this repository for four ta
 
 **Setup.** Code0 indexes the committed code on the default branch, so I first committed my work and opened the repo in Code0. The **Functions** view then grouped the code into features (e.g. "Chat Application Frontend" with `Body.jsx → MessageBox.jsx → api.js`), which was a quick way to see how the files connect. I ran it in **"asks first"** mode, so every file write and shell command showed me a diff or the exact command and waited for **Allow**.
 
-**Providers.** I started on the free **OpenRouter** model. After the first task I hit its daily limit (50 requests), so for tasks 2–4 I switched the provider to **Claude** through the Claude Code CLI (`/login`), with the Sonnet model. I used three agents: **Code-Zero** (the lead agent) for explanations, **Bug Hunter** and **Security Reviewer**.
+**Providers.** I started on the free **OpenRouter** model. After the first task I hit its daily limit (50 requests), so for tasks 2–4 I switched the provider to **Claude** through the Claude Code CLI (`/login`), with the Sonnet model. I used three agents: **Code-Zero** (the lead agent) for explanations, **Bug Hunter** , **Test writter**and **Security Reviewer**.
 
 **What worked well.** Code0 traced behaviour across files and gave file and line references I could check. The Bug Hunter and Security Reviewer didn't only read code: they wrote small proof scripts and ran the real server with fake data before reporting, and they said clearly what they had *not* checked.
 
@@ -251,7 +251,7 @@ I used the **Code0 (CodeZero) VS Code extension** on this repository for four ta
 | --- | --- | --- | --- |
 | 1 | Understand the typing indicator end to end | Code-Zero · OpenRouter | Understood and verified; summary errors corrected |
 | 2 | Bug hunt: online status with two tabs open | Bug Hunter · Claude | No bug; single-server limit documented |
-| 3 | Test that `clearUnread` clears only one contact | Bug Hunter · Claude | Test added; caught a case my own test missed |
+| 3 | Test that `clearUnread` clears only one contact | test writter · Claude | Test added; caught a case my own test missed |
 | 4 | Security review of the backend | Security Reviewer · Claude | 3 serious issues reproduced, fixed and covered by tests |
 
 ### Task 1: How does the typing indicator work?
