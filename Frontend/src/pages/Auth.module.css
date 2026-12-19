@@ -1,0 +1,298 @@
+.mainCtn{
+  width: 100%;
+  min-height: 100%;
+  height: 100%;
+  background-color: rgb(38, 36, 36);
+  position: relative;
+}
+
+.container{
+  width: 100%;
+  min-height: 100%;
+  background-color: rgb(38, 36, 36);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(40px, 8vw, 140px);
+  padding: 40px 24px;
+  background-image: repeating-radial-gradient(  #0c0a0a 80%,#2f312f 90%,#3f4549 90%);
+  background-size: 65px 65px;
+  overflow-y: auto;
+}
+
+/* ---------- brand panel ---------- */
+.brand{
+  max-width: 420px;
+  padding: 34px 34px 30px;
+  border-radius: 24px;
+  background: rgba(5, 8, 7, 0.82);
+  border: 1px solid rgba(17, 73, 55, 0.5);
+  box-shadow: 0 0 60px rgba(17, 73, 55, 0.35), black 10px 10px 30px;
+  backdrop-filter: blur(4px);
+}
+
+.brandHead{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.brandName{
+  color: #ffffff;
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.tagline{
+  color: #ccc5c2;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.features{
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.features li{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #8b8b8b;
+  font-size: 0.98rem;
+}
+
+.features svg{
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border-radius: 10px;
+  color: #2db698;
+  background: rgba(17, 73, 55, 0.45);
+}
+
+/* ---------- form card ---------- */
+.inputWrapper{
+    width: 100%;
+    max-width: 460px;
+    border-radius: 20px;
+    background-color: #2e2c2c;
+    padding: 44px 36px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: black 10px 10px 10px;
+    position: relative;
+}
+
+.h1tag{
+  color: rgb(255, 255, 255);
+  padding: 0em 1.3em;
+  font-size: 40px;
+  text-transform: uppercase;
+  letter-spacing: 3.5px;
+  font-weight: 420;
+}
+
+.subtitle{
+  color: #9a9696;
+  font-size: 0.95rem;
+  margin: -6px 0 14px;
+  text-align: center;
+}
+
+.input {
+  margin: 0;
+  background: none;
+  border: 1px solid transparent;
+  outline: none;
+  width: 100%;
+  border-radius: 9999px;
+  box-shadow: inset 2px 5px 10px rgb(5, 5, 5);
+  padding: 1.2em 1.4em;
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  font-weight: 520;
+  color: #fffdfd;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input::placeholder{
+  color: #fffdfd8d;
+  font-weight: 400;
+}
+
+.input:focus{
+  border-color: rgba(46, 229, 157, 0.45);
+  box-shadow: inset 2px 5px 10px rgb(5, 5, 5), 0 0 18px rgba(46, 229, 157, 0.15);
+}
+
+/* keep autofilled fields dark */
+.input:-webkit-autofill,
+.input:-webkit-autofill:focus{
+  -webkit-text-fill-color: #fffdfd;
+  -webkit-box-shadow: inset 2px 5px 10px rgb(5, 5, 5), 0 0 0 100px #262424 inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+.passwordWrap{
+  position: relative;
+  width: 100%;
+}
+
+.passwordWrap .input{
+  padding-right: 3.4em;
+}
+
+.eyeBtn{
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #8b8b8b;
+  font-size: 20px;
+  display: flex;
+  padding: 6px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.eyeBtn:hover{
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.button {
+  margin-top: 8px;
+  padding: 1.3em 3em;
+  font-size: 12px;
+  text-transform: uppercase;
+  width: 220px;
+  letter-spacing: 2.5px;
+  font-weight: 700;
+  color: #000;
+  background-color: rgba(66, 139, 73, 0.631);
+  border: none;
+  border-radius: 45px;
+  box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease 0s;
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.button:hover:not(:disabled) {
+  background-color: black;
+  box-shadow: 0px 15px 20px rgba(46, 229, 157, 0.4);
+  color: #fff;
+  transform: translateY(-5px);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.button:focus-visible{
+  outline: 2px solid rgba(46, 229, 157, 0.8);
+  outline-offset: 3px;
+}
+
+.button:disabled{
+  cursor: wait;
+  opacity: 0.75;
+}
+
+/* second button (go to signup / login): same shape, lighter weight */
+.secondary{
+  margin-top: 0;
+  background-color: transparent;
+  color: rgba(126, 200, 133, 0.95);
+  box-shadow: inset 0 0 0 2px rgba(66, 139, 73, 0.631);
+}
+
+.btnSpinner{
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  border-top-color: #000;
+  animation: spin 0.8s linear infinite;
+}
+
+.slowNote{
+  color: #ff804a;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.divider{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  color: gray;
+  font-size: 0.9rem;
+}
+
+.divider::before,
+.divider::after{
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@keyframes spin{
+  to{ transform: rotate(360deg); }
+}
+
+@media (max-width: 900px) {
+  .container{
+    flex-direction: column;
+    gap: 24px;
+    justify-content: flex-start;
+    padding-top: 48px;
+  }
+  .brand{
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .brandHead{
+    margin-bottom: 0;
+  }
+  .tagline,
+  .features{
+    display: none;
+  }
+}
+
+@media (max-width: 750px) {
+  .inputWrapper{
+    padding: 32px 22px 26px;
+  }
+  .h1tag{
+    font-size: 2.2em;
+    padding: 0;
+  }
+  .brandName{
+    font-size: 2rem;
+  }
+}

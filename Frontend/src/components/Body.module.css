@@ -1,0 +1,466 @@
+.main{
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    background-color: rgb(32, 29, 29);
+    display: flex;
+    position: relative;
+}
+
+.container{
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    /* subtle dotted wallpaper in the theme green */
+    background-color: #060A09;
+    background-image: radial-gradient(rgba(45, 182, 152, 0.07) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+}
+
+/* ---------- welcome (no chat selected) ---------- */
+.welcome{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    background: radial-gradient(circle at 50% 45%, rgba(17, 73, 55, 0.35), transparent 60%);
+}
+
+.welcomeLogo{
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(12, 30, 25, 0.8);
+    border: 1px solid rgba(17, 73, 55, 0.5);
+    box-shadow: 0 0 60px rgba(17, 73, 55, 0.45), inset 0 0 30px rgba(17, 73, 55, 0.4);
+    margin-bottom: 28px;
+    animation: float 5s ease-in-out infinite;
+}
+
+.welcome h1{
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.welcome p{
+    color: #8b8b8b;
+    font-size: 1rem;
+    max-width: 360px;
+    line-height: 1.5;
+}
+
+.hints{
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.hints span{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 9999px;
+    background: rgba(17, 73, 55, 0.25);
+    border: 1px solid rgba(17, 73, 55, 0.5);
+    color: #ccc5c2;
+    font-size: 0.82rem;
+}
+
+.hintDot{
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2db698;
+    box-shadow: 0 0 8px rgba(45, 182, 152, 0.8);
+}
+
+/* ---------- chat header ---------- */
+.navChatBox{
+    height: 68px;
+    flex-shrink: 0;
+    width: 100%;
+    background:
+    linear-gradient(
+    65deg,
+    #0c1e19 0%,
+    #10352D 90%
+    );
+    display: flex;
+    align-items: center;
+    padding: 0px 24px;
+    gap: 13px;
+    border-bottom: 1px solid rgba(17, 73, 55, 0.5);
+    box-shadow: inset 5px 5px 10px #0e131075, inset -5px -5px 10px #1a221c57, 0px 0px 100px rgba(255, 102, 0, 0.148);
+    position: relative;
+    z-index: 3;
+}
+
+.headerInfo{
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.navChatBox .userName{
+    color: #ccc5c2;
+    font-size: 1.1rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.headerStatus{
+    color: #8b8b8b;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.statusLive{
+    color: #2db698;
+}
+
+.backBtn{
+    display: none;
+}
+
+.iconBtn,
+.backBtn{
+    background: transparent;
+    border: none;
+    color: #ccc5c2;
+    font-size: 22px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+    flex-shrink: 0;
+}
+
+.iconBtn{
+    display: flex;
+}
+
+.iconBtn:hover,
+.backBtn:hover{
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+}
+
+.menuWrap{
+    position: relative;
+}
+
+.menu{
+    position: absolute;
+    right: 0;
+    top: 48px;
+    min-width: 180px;
+    padding: 6px;
+    background: #0b1512;
+    border: 1px solid rgba(17, 73, 55, 0.6);
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    animation: menuIn .15s ease;
+}
+
+.menuItem{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: #ccc5c2;
+    font-size: 0.92rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.menuItem svg{
+    font-size: 18px;
+}
+
+.menuItem:hover:not(:disabled){
+    background: rgba(17, 73, 55, 0.45);
+    color: #ffffff;
+}
+
+.menuItem:first-child:hover:not(:disabled){
+    color: #ff6b6b;
+    background: rgba(255, 69, 69, 0.1);
+}
+
+.menuItem:disabled{
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ---------- messages ---------- */
+.chatBox{
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    overflow-y: auto;
+
+    padding: 20px 6%;
+}
+
+.chatBox::-webkit-scrollbar{
+    width: 6px;
+}
+
+.chatBox::-webkit-scrollbar-thumb{
+    background: rgba(17, 73, 55, 0.6);
+    border-radius: 6px;
+}
+
+.centerNote{
+    align-self: center;
+    margin: auto 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: rgba(12, 30, 25, 0.85);
+    border: 1px solid rgba(17, 73, 55, 0.5);
+    color: #ccc5c2;
+    font-size: 0.9rem;
+}
+
+.spinner{
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid rgba(45, 182, 152, 0.25);
+    border-top-color: #2db698;
+    animation: spin .8s linear infinite;
+}
+
+.daySeparator{
+    display: flex;
+    justify-content: center;
+    margin: 16px 0 10px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.daySeparator span{
+    padding: 5px 14px;
+    border-radius: 8px;
+    background: #0c1e19;
+    border: 1px solid rgba(17, 73, 55, 0.5);
+    color: #ccc5c2;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.chatWrapper{
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    animation: msgIn .2s ease;
+}
+
+.mineWrapper{
+    align-items: flex-end;
+}
+
+.groupStart{
+    margin-top: 10px;
+}
+
+.chats{
+    position: relative;
+    max-width: min(75%, 620px);
+    border-radius: 15px;
+    background-color: rgb(52, 52, 52);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 7px 10px 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.tail{
+    border-radius: 0px 15px 15px 15px;
+}
+
+.mine{
+    background-color: #114937;
+}
+
+.mine.tail{
+    border-radius: 15px 0px 15px 15px;
+}
+
+.chatOwner{
+    display: inline-block;
+    color: #ff804a;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0px 2px 2px;
+}
+
+.chatText{
+    display: inline-block;
+    color: #ffffff;
+    font-size: 1rem;
+    line-height: 1.45;
+    padding: 0 2px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+/* reserves room so the time never overlaps the last line */
+.timeSpacer{
+    display: inline-block;
+    width: 64px;
+}
+
+.time{
+    position: absolute;
+    right: 10px;
+    bottom: 5px;
+    font-size: 0.68rem;
+    color: rgba(255, 255, 255, 0.55);
+    white-space: nowrap;
+}
+
+/* three bouncing dots while the contact types */
+.typingBubble{
+    flex-direction: row;
+    gap: 5px;
+    padding: 14px 16px;
+}
+
+.typingBubble span{
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ccc5c2;
+    animation: bounce 1.2s ease-in-out infinite;
+}
+
+.typingBubble span:nth-child(2){ animation-delay: .15s; }
+.typingBubble span:nth-child(3){ animation-delay: .3s; }
+
+.jumpBtn{
+    position: absolute;
+    right: 28px;
+    bottom: 100px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(17, 73, 55, 0.7);
+    background: #0c1e19;
+    color: #2db698;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    z-index: 2;
+    transition: transform .2s ease;
+}
+
+.jumpBtn:hover{
+    transform: translateY(-2px);
+}
+
+@keyframes msgIn{
+    from{ opacity: 0; transform: translateY(6px); }
+    to{ opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce{
+    0%, 60%, 100%{ transform: translateY(0); opacity: .5; }
+    30%{ transform: translateY(-5px); opacity: 1; }
+}
+
+@keyframes spin{
+    to{ transform: rotate(360deg); }
+}
+
+@keyframes float{
+    0%, 100%{ transform: translateY(0); }
+    50%{ transform: translateY(-8px); }
+}
+
+@keyframes menuIn{
+    from{ opacity: 0; transform: translateY(-6px); }
+    to{ opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- mobile: list and chat take turns ---------- */
+@media (max-width: 750px) {
+  .container{
+    display: none;
+  }
+  .container.hasChat{
+    display: flex;
+  }
+  .backBtn{
+    display: flex;
+    margin-left: -8px;
+  }
+  .navChatBox{
+    height: 62px;
+    padding: 0 10px 0 14px;
+    gap: 10px;
+  }
+  .chatBox{
+    padding: 14px 12px;
+  }
+  .chats{
+    max-width: 85%;
+  }
+  .jumpBtn{
+    right: 16px;
+    bottom: 90px;
+  }
+}
+
+@media (max-width: 500px) {
+  .chatOwner{
+    font-size: 0.75rem;
+  }
+  .chatText{
+    font-size: 0.95rem;
+  }
+}

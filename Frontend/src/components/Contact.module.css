@@ -1,0 +1,358 @@
+.contactCtn{
+    width: clamp(280px, 26%, 380px);
+    height: 100%;
+    flex-shrink: 0;
+
+    background:
+    linear-gradient(
+        180deg,
+        #050807 0%,
+        #0b1512 100%
+    );
+
+    border-right: 1px solid rgba(17,73,55,.4);
+
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* ---------- header ---------- */
+.header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 20px 12px;
+}
+
+.title{
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.addContactBtn{
+    background: #114937;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 20px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.addContactBtn:hover{
+    background: #16624b;
+
+    box-shadow:
+        0 0 20px rgba(17,73,55,.6),
+        0 0 40px rgba(17,73,55,.3);
+
+    transform: translateY(-2px);
+}
+
+/* ---------- search ---------- */
+.searchWrap{
+    position: relative;
+    margin: 4px 20px 12px;
+}
+
+.searchIcon{
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #54726d;
+    font-size: 17px;
+    pointer-events: none;
+}
+
+.search{
+    width: 100%;
+    padding: 12px 40px 12px 44px;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    outline: none;
+    background: #171c1aca;
+    box-shadow: inset 2px 4px 8px rgb(5, 5, 5);
+    color: #ffffff;
+    font-size: 0.92rem;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.search::placeholder{
+    color: #5e6463;
+}
+
+.search:focus{
+    border-color: #2db698bc;
+    box-shadow: inset 2px 4px 8px rgb(5, 5, 5), 0 0 18px rgba(45, 182, 152, 0.18);
+}
+
+.clearSearch{
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #8b8b8b;
+    font-size: 18px;
+    display: flex;
+    padding: 4px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.clearSearch:hover{
+    color: #ffffff;
+    background: rgba(255,255,255,.06);
+}
+
+/* ---------- list ---------- */
+.myContacts{
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px 12px 16px;
+}
+
+.myContacts::-webkit-scrollbar{
+    width: 6px;
+}
+
+.myContacts::-webkit-scrollbar-thumb{
+    background: rgba(17,73,55,.6);
+    border-radius: 6px;
+}
+
+.contact{
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 12px;
+    text-align: left;
+
+    background: transparent;
+    border: none;
+    color: #8b8b8b;
+    font-size: 1rem;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    transition: all .35s ease;
+
+    overflow: hidden;
+}
+
+.contact::before{
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    width: 4px;
+    height: 100%;
+
+    background: #114937;
+
+    opacity: 0;
+    transition: .3s;
+}
+
+.contact:hover{
+    color: #d1fae5;
+
+    background:
+    linear-gradient(
+        90deg,
+        rgba(17,73,55,.45),
+        rgba(17,73,55,.05)
+    );
+
+    box-shadow:
+        -10px 0 25px rgba(17,73,55,.55),
+        0 0 20px rgba(17,73,55,.25);
+
+    transform: translateX(4px);
+}
+
+.contact:hover::before{
+    opacity: 1;
+}
+
+.contact:focus-visible{
+    outline: 2px solid #2db698;
+    outline-offset: -2px;
+}
+
+.active{
+    color: #ffffff;
+
+    background:
+    linear-gradient(
+        90deg,
+        rgba(17,73,55,.55),
+        rgba(17,73,55,.08)
+    );
+
+    box-shadow:
+        -10px 0 30px rgba(17,73,55,.7),
+        0 0 30px rgba(17,73,55,.3);
+}
+
+.active::before{
+    opacity: 1;
+    background: #2db698;
+}
+
+.info{
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.name{
+    color: #e8e3e1;
+    font-weight: 600;
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.time{
+    font-size: 0.72rem;
+    color: #6f7674;
+    flex-shrink: 0;
+}
+
+.timeUnread{
+    color: #2db698;
+    font-weight: 600;
+}
+
+.preview{
+    font-size: 0.85rem;
+    color: #8b8b8b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.typing{
+    color: #2db698;
+    font-style: italic;
+}
+
+.badge{
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 9999px;
+    background: #2db698;
+    color: #04140f;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 10px rgba(45,182,152,.45);
+}
+
+/* ---------- empty states ---------- */
+.empty{
+    margin-top: 40px;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.emptyIcon{
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: #2db698;
+    background: rgba(17,73,55,.35);
+    box-shadow: 0 0 30px rgba(17,73,55,.5);
+    margin-bottom: 16px;
+}
+
+.emptyTitle{
+    color: #e8e3e1;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.emptyText{
+    color: #8b8b8b;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.emptyBtn{
+    background: #114937;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.emptyBtn:hover{
+    background: #16624b;
+    box-shadow: 0 0 20px rgba(17,73,55,.6);
+}
+
+.noResults{
+    color: #8b8b8b;
+    font-size: 0.9rem;
+    text-align: center;
+    margin-top: 30px;
+    padding: 0 12px;
+    word-break: break-word;
+}
+
+/* ---------- mobile: list and chat take turns ---------- */
+@media (max-width: 750px) {
+    .contactCtn{
+        width: 100%;
+        border-right: none;
+    }
+    .hasChat{
+        display: none;
+    }
+}

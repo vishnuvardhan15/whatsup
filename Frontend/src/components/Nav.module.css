@@ -1,0 +1,147 @@
+.main{
+    height: 68px;
+    flex-shrink: 0;
+    width: 100%;
+    background: #0c1e19;
+    border-bottom: 1px solid rgba(17, 73, 55, 0.4);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    display: flex;
+    gap: 20px;
+    padding: 0px 20px 0px 20px;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+}
+
+.left{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    min-width: 0;
+}
+
+.profile{
+    padding: 3px;
+    background-color: #54726d;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.userInfo{
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.name{
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.status{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #8b8b8b;
+    font-size: 0.8rem;
+}
+
+.statusDot{
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.on{
+    background: #2db698;
+    box-shadow: 0 0 8px rgba(45, 182, 152, 0.8);
+}
+
+.off{
+    background: #ff804a;
+    animation: pulse 1.2s ease-in-out infinite;
+}
+
+.brand{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ccc5c2;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+.more{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1;
+}
+
+.logoutBtn{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 1px solid rgba(255, 69, 69, 0.25);
+    border-radius: 12px;
+    padding: 8px 14px;
+    cursor: pointer;
+    color: #ff6b6b;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.logoutBtn:hover{
+    background: rgba(255, 69, 69, 0.12);
+    border-color: rgba(255, 69, 69, 0.6);
+    box-shadow: 0 0 18px rgba(255, 69, 69, 0.2);
+}
+
+.logout{
+    font-size: 22px !important;
+    color: #ff4545;
+}
+
+.strong{
+    color: #d1fae5;
+    font-weight: 600;
+}
+
+@keyframes pulse{
+    0%, 100%{ opacity: 1; }
+    50%{ opacity: 0.35; }
+}
+
+@media (max-width: 750px) {
+    .main{
+        height: 60px;
+        padding: 0 12px;
+    }
+    .brand{
+        display: none;
+    }
+    .name{
+        font-size: 1rem;
+    }
+    .logoutText{
+        display: none;
+    }
+    .logoutBtn{
+        padding: 8px 10px;
+    }
+}

@@ -1,0 +1,19 @@
+html, body, #root{
+  height: 100%;
+}
+
+body{
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: rgb(19, 19, 19);
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, input, textarea, select{
+  font-family: inherit;
+}
+
+::selection{
+  background: rgba(45, 182, 152, 0.35);
+}
