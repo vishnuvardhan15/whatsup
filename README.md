@@ -235,14 +235,14 @@ I used the **Code0 (CodeZero) VS Code extension** on this repository for four ta
 
 **Setup.** Code0 indexes the committed code on the default branch, so I first committed my work and opened the repo in Code0. The **Functions** view then grouped the code into features (e.g. "Chat Application Frontend" with `Body.jsx → MessageBox.jsx → api.js`), which was a quick way to see how the files connect. I ran it in **"asks first"** mode, so every file write and shell command showed me a diff or the exact command and waited for **Allow**.
 
-**Providers.** I started on the free **OpenRouter** model. After the first task I hit its daily limit (50 requests), so for tasks 2–4 I switched the provider to **Claude** through the Claude Code CLI (`/login`), with the Sonnet model. I used three agents: **Code-Zero** (the lead agent) for explanations, **Bug Hunter** , **Test writter**and **Security Reviewer**.
+**Providers.** I started on the free **OpenRouter** model. After the first task I hit its daily limit (50 requests), so for tasks 2–4 I switched the provider to **Claude** through the Claude Code CLI (`/login`), with the Sonnet model. I used four agents: **Code-Zero** (the lead agent) for explanations, **Bug Hunter**, **Test Writer** and **Security Reviewer**.
 
 **What worked well.** Code0 traced behaviour across files and gave file and line references I could check. The Bug Hunter and Security Reviewer didn't only read code: they wrote small proof scripts and ran the real server with fake data before reporting, and they said clearly what they had *not* checked.
 
 **Where I had to correct or check it.**
 - In task 1 the step-by-step explanation was right, but its summary was wrong in two places (see task 1). I checked against the code.
 - My prompts named `Backend/socket.js`, but Code0 ran on my local working copy, where the socket code was still inside `Backend/index.js`. It noticed the file didn't exist and found the code in `index.js`, so the line numbers in its answers refer to that file. The code now lives in `Backend/socket.js`.
-- In task 3 Code0 installed Vitest with `--no-save`, so it wasn't in `package.json` and a fresh clone couldn't run the test. I installed it properly (`npm install -D vitest@3`). It also wrote the test itself as Bug Hunter rather than handing it to the Test Writer agent, and said so.
+- In task 3 Code0 installed Vitest with `--no-save`, so it wasn't in `package.json` and a fresh clone couldn't run the test. I installed it properly (`npm install -D vitest@3`). I had also picked the wrong agent: Bug Hunter instead of Test Writer. Bug Hunter wrote the test itself and said so, so I ran the task again with Test Writer, which reviewed the existing test instead of writing a duplicate.
 - I didn't take any finding on trust. For task 3 I broke the code on purpose and watched the test fail. For task 4 I wrote my own tests that reproduced each serious finding **before** fixing it.
 
 ## 9. Tasks where I used Code0
@@ -251,7 +251,7 @@ I used the **Code0 (CodeZero) VS Code extension** on this repository for four ta
 | --- | --- | --- | --- |
 | 1 | Understand the typing indicator end to end | Code-Zero · OpenRouter | Understood and verified; summary errors corrected |
 | 2 | Bug hunt: online status with two tabs open | Bug Hunter · Claude | No bug; single-server limit documented |
-| 3 | Test that `clearUnread` clears only one contact | test writter · Claude | Test added; caught a case my own test missed |
+| 3 | Test that `clearUnread` clears only one contact | Bug Hunter, then Test Writer · Claude | Test added and reviewed; caught a case my own test missed |
 | 4 | Security review of the backend | Security Reviewer · Claude | 3 serious issues reproduced, fixed and covered by tests |
 
 ### Task 1: How does the typing indicator work?
@@ -305,23 +305,34 @@ More: [last seen after logout](docs/screenshots/code0/task2-last-seen.png)
 
 **Asked for:** a test proving that `clearUnread` in `contactSlice.js` clears only the contact you opened.
 
-**How Code0 helped.** The Bug Hunter wrote a 15-line Vitest test. I approved the file write after seeing the diff. The test:
+**How Code0 helped.** I ran this task twice.
+
+**First run: Bug Hunter, selected by mistake.** I meant to use the Test Writer agent but had Bug Hunter selected. Bug Hunter wrote a 15-line Vitest test anyway and said so in its answer. I approved the file write after seeing the diff. The test:
 - gives two contacts one unread message each,
 - clears `alice`,
 - expects `{ bob: 1 }` with no `alice` key.
 
 It ran the test: **1 passed** (Vitest 3.2.7). It noted the test also catches a version that wipes **every** count.
 
+**Second run: Test Writer.** I then asked the Test Writer agent: *"Use the Test Writer: add a Vitest test in Frontend/src/store/slices.test.js that checks clearUnread removes only that contact's unread count and leaves other contacts' counts alone."*
+- It read the test file and the reducer, and ran the tests.
+- It found that the test already existed, so it **changed nothing** instead of adding a duplicate.
+- It explained what the test proves: `alice`'s entry is removed, not just set to 0, and `bob` still has 1.
+- It listed two cases that are **not covered yet**: clearing a contact that has no unread count, and calling `clearUnread` when there is no `unread` object at all (the guard at `contactSlice.js:52`).
+
+Its run shows "1 test file, 1 test" because Code0 works in my original working folder, where that was the only test file. The final project has 14 frontend tests.
+
 **What I verified independently.**
 - Code0 had installed Vitest with `--no-save`, so I installed it as a real dev dependency (`npm install -D vitest@3`). I ran `npm test` myself: 1 passed.
 - I commented out `delete state.unread[action.payload]` in `contactSlice.js`. The test **failed**: `expected { alice: 1, bob: 1 } to deeply equal { bob: 1 }`. I restored the line and it passed.
 - I then replaced the line with `state.unread = {}` (wipe every count). My **older** unread test still passed, but Code0's test failed. So it covers a case mine missed.
+- During the Test Writer run, in the final project, I removed Code0's test and broke the reducer the same way. My older test *"counts unread messages per contact and clears them"* then failed with `expected 2 to be undefined`. So two tests now guard that line.
 
-**Final outcome.** The test is in `Frontend/src/store/slices.test.js`, and all 14 frontend tests pass.
+**Final outcome.** The test is in `Frontend/src/store/slices.test.js`, and all 14 frontend tests pass. Test Writer confirmed it covers what I asked for, and its two uncovered cases are the next tests to add.
 
-<img src="docs/screenshots/code0/task3-mutation-fails.png" width="720" alt="Vitest output: 1 failed after the delete line was commented out">
+<img src="docs/screenshots/code0/task3-test-writer-review.png" width="720" alt="Test Writer agent: the test already exists, what it checks, and what is not covered">
 
-More: [test written and passing](docs/screenshots/code0/task3-test-written.png)
+More: [Bug Hunter writes the test](docs/screenshots/code0/task3-test-written.png) · [test fails when the code is broken](docs/screenshots/code0/task3-mutation-fails.png) · [Test Writer prompt](docs/screenshots/code0/task3-test-writer-prompt.png)
 
 ### Task 4: Security review of the backend
 
